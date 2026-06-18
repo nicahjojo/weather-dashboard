@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Weather Dashboard</title>
+        <link rel="stylesheet" href="style.css">
+        </head>
+    <body>
+        <header>
+            <div class="header-top">
+                <h1>🌤️ Weather</h1>
+                <div class="header-controls">
+                    <button id="location-btn" class="control-btn" title="Use my location">📍</button>
+                    <button id="temp-toggle" class="control-btn temp-toggle">°C</button>
+                    <button id="dark-mode-toggle" class="dark-mode-btn">🌙</button>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div id="loading-spinner" class="spinner hidden">
+                <div class="spinner-circle"></div>
+                <p>Loading weather...</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden">
+                <span id="error-text"></span>
+                <button id="error-close">✕</button>
+            </div>
+            
+            <section class="search-section">
+                <input type="text" id="city-input" placeholder="Search city...">
+                <button id="search-button">Search</button>
+            </section>
+
+            <section id="recent-searches-section" class="recent-searches-section hidden">
+                <h3>🕐 Recent Searches</h3>
+                <div id="recent-searches-list" class="recent-searches-list">
+                    <!-- Recent searches will appear here -->
+                </div>
+            </section>
+
+            <section id="favorites-section" class="favorites-section">
+                <h3>⭐ Favorite Cities</h3>
+                <div id="favorites-list" class="favorites-list">
+                    <!-- Favorite cities will appear here -->
+                </div>
+            </section>
+            
+            <section class="current-weather">
+                <div id="current-weather-info">
+                    <!-- Current weather will display here -->
+                </div>
+            </section>
+
+            <section id="sun-times-section" class="sun-times-section hidden">
+                <div id="sun-times-info">
+                    <!-- Sunrise/sunset times will display here -->
+                </div>
+            </section>
+
+            <section id="chart-section" class="chart-section hidden">
+                <h3>📈 Temperature Trend</h3>
+                <canvas id="temp-chart"></canvas>
+            </section>
+            
+            <section class="forecast">
+                <div id="forecast-info">
+                    <!-- Forecast will display here -->
+                </div>
+            </section>
+        </main>
+        
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
